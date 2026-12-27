@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ala Wain?</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_budget">Budget</string>
+    <string name="action_add">Add transaction</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
+
+    <string name="under_construction_title">On its way</string>
+    <string name="under_construction_body">This screen is being built. The menu, themes and languages already work.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_sea">Sea</string>
+    <string name="theme_olive">Olive</string>
+    <string name="theme_wine">Wine</string>
+    <string name="theme_lavender">Lavender</string>
+    <string name="theme_pink">Pink</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="appearance_system">System</string>
+    <string name="appearance_light">Light</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <!-- Each language is always written in its own script. -->
+    <string name="language_arabic" translatable="false">العربية</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="settings_privacy">Your data stays on this phone. If you delete the app or lose the phone, we can’t bring it back.</string>
+</resources>

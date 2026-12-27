@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">على وين؟</string>
+
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_activity">العمليات</string>
+    <string name="nav_insights">التحليلات</string>
+    <string name="nav_budget">الميزانية</string>
+    <string name="action_add">إضافة عملية</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_done">تم</string>
+
+    <string name="under_construction_title">جاية بالطريق</string>
+    <string name="under_construction_body">هذي الشاشة تحت البناء. التنقل والثيمات واللغات شغّالة من الحين.</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_theme">الثيم</string>
+    <string name="theme_sea">بحري</string>
+    <string name="theme_olive">زيتوني</string>
+    <string name="theme_wine">عنّابي</string>
+    <string name="theme_lavender">خزامى</string>
+    <string name="theme_pink">بينكي</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="appearance_system">حسب الجهاز</string>
+    <string name="appearance_light">فاتح</string>
+    <string name="appearance_dark">داكن</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_privacy">بياناتك محفوظة في جوالك فقط. لو حذفت التطبيق أو ضاع الجوال، ما نقدر نرجّعها.</string>
+</resources>
