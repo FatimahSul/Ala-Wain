@@ -3,7 +3,7 @@
 ![Ala Wain? The expense tracker that starts your month on payday](docs/media/banner.png)
 
 **Your salary lands, and two weeks later you're asking: where did it go?**<br>
-Ala Wain? ("Where to?" in Arabic) shows you, and warns you before you overspend.
+Ala Wain? "على وين؟" shows you and warns you before you overspend.
 
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-1F4450?style=for-the-badge&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-1F4450?style=for-the-badge&logo=kotlin&logoColor=white)
