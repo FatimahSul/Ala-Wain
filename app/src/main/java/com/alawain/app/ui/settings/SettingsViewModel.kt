@@ -29,6 +29,14 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
         viewModelScope.launch { repository.setAppearance(appearance) }
     }
 
+    fun setCycleStartDay(day: Int) {
+        viewModelScope.launch { repository.setCycleStartDay(day) }
+    }
+
+    fun setBudgetAlerts(on: Boolean) {
+        viewModelScope.launch { repository.setBudgetAlerts(on) }
+    }
+
     companion object {
         val Factory = viewModelFactory {
             initializer {

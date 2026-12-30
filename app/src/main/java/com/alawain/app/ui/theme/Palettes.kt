@@ -2,6 +2,7 @@ package com.alawain.app.ui.theme
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import com.alawain.app.data.ThemeName
 
 /**
@@ -33,7 +34,16 @@ data class Palette(
     val insight: Color,
     val onInsight: Color,
     val danger: Color,
-)
+    // The same in every theme, always with onDeepCategory on top.
+    val bills: Color = Color(0xFF9E5430),
+    val health: Color = Color(0xFF47706A),
+    val leisure: Color = Color(0xFF984F57),
+    val education: Color = Color(0xFF50637F),
+    val onDeepCategory: Color = Color(0xFFF7FAF9),
+) {
+    /** Behind an insight worth being happy about, always with [ink] on top. */
+    val goodNews: Color get() = lerp(card, shopping, 0.35f)
+}
 
 data class ThemePalettes(val light: Palette, val dark: Palette)
 

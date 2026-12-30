@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -39,6 +39,8 @@ import com.alawain.app.data.AppSettings
 import com.alawain.app.data.Appearance
 import com.alawain.app.data.ThemeName
 import com.alawain.app.ui.common.ScreenHeader
+import com.alawain.app.ui.common.SegmentedChoice
+import com.alawain.app.ui.common.SwitchRow
 import com.alawain.app.ui.theme.AppTheme
 import com.alawain.app.ui.theme.isDark
 import com.alawain.app.ui.theme.palettesFor
@@ -46,8 +48,14 @@ import com.alawain.app.ui.theme.palettesFor
 @Composable
 fun SettingsScreen(
     settings: AppSettings,
+    versionName: String,
     onThemeChange: (ThemeName) -> Unit,
     onAppearanceChange: (Appearance) -> Unit,
+    onCycleStartDayChange: (Int) -> Unit,
+    onBudgetAlertsChange: (Boolean) -> Unit,
+    onShowSample: () -> Unit,
+    onShowOwn: () -> Unit,
+    onDeleteAll: () -> Unit,
     onDone: () -> Unit,
     onLanguageChange: (AppLanguage) -> Unit = AppLanguage::apply,
 ) {
@@ -57,6 +65,7 @@ fun SettingsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -65,6 +74,16 @@ fun SettingsScreen(
             TextButton(onClick = onDone) {
                 Text(stringResource(R.string.action_done), color = colors.link)
             }
+        }
+
+        SettingsCard(R.string.settings_cycle) {
+            CycleStartDay(settings.cycleStartDay, onCycleStartDayChange)
+            SwitchRow(
+                title = stringResource(R.string.settings_alerts),
+                hint = stringResource(R.string.settings_alerts_hint),
+                checked = settings.budgetAlerts,
+                onChange = onBudgetAlertsChange,
+            )
         }
 
         SettingsCard(R.string.settings_theme) {
@@ -99,6 +118,10 @@ fun SettingsScreen(
             )
         }
 
+        SettingsCard(R.string.settings_data) {
+            YourData(settings.sampleData, onShowSample, onShowOwn, onDeleteAll)
+        }
+
         Text(
             text = stringResource(R.string.settings_privacy),
             style = MaterialTheme.typography.bodySmall,
@@ -108,6 +131,15 @@ fun SettingsScreen(
                 .clip(RoundedCornerShape(18.dp))
                 .background(colors.soft)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
+        )
+        Text(
+            text = stringResource(R.string.settings_about, versionName),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.muted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
         )
     }
 }
@@ -175,46 +207,6 @@ private fun ThemeOption(
     }
 }
 
-@Composable
-private fun <T> SegmentedChoice(
-    options: List<T>,
-    selected: T,
-    label: @Composable (T) -> String,
-    onSelect: (T) -> Unit,
-) {
-    val colors = AppTheme.colors
-    val shape = RoundedCornerShape(26.dp)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(colors.soft)
-            .padding(4.dp)
-            .selectableGroup(),
-    ) {
-        options.forEach { option ->
-            val isSelected = option == selected
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(shape)
-                    .background(if (isSelected) colors.hero else colors.soft)
-                    .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(option) })
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 6.dp, vertical = 4.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = label(option),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (isSelected) colors.onHero else colors.ink,
-                    textAlign = TextAlign.Center,
-                )
-            }
-        }
-    }
-}
-
 @get:StringRes
 private val ThemeName.label: Int
     get() = when (this) {
@@ -234,7 +226,7 @@ private val Appearance.label: Int
     }
 
 @get:StringRes
-private val AppLanguage.label: Int
+val AppLanguage.label: Int
     get() = when (this) {
         AppLanguage.ARABIC -> R.string.language_arabic
         AppLanguage.ENGLISH -> R.string.language_english

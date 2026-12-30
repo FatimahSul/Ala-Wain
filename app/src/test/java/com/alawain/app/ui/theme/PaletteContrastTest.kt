@@ -35,7 +35,13 @@ class PaletteContrastTest {
         "onCategory on shopping" to (p.onCategory to p.shopping),
         "onCategory on transport" to (p.onCategory to p.transport),
         "onCategory on other" to (p.onCategory to p.other),
+        "onDeepCategory on bills" to (p.onDeepCategory to p.bills),
+        "onDeepCategory on health" to (p.onDeepCategory to p.health),
+        "onDeepCategory on leisure" to (p.onDeepCategory to p.leisure),
+        "onDeepCategory on education" to (p.onDeepCategory to p.education),
+        "ink on goodNews" to (p.ink to p.goodNews),
         "onInsight on insight" to (p.onInsight to p.insight),
+        "onInsight on card" to (p.onInsight to p.card),
         "danger on ground" to (p.danger to p.ground),
         "danger on card" to (p.danger to p.card),
     ).mapNotNull { (label, pair) ->

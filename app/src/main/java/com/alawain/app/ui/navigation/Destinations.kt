@@ -8,7 +8,10 @@ import kotlinx.serialization.Serializable
 @Serializable data object ActivityRoute
 @Serializable data object InsightsRoute
 @Serializable data object BudgetRoute
-@Serializable data object AddTransactionRoute
+
+/** Zero opens an empty form. Any other number opens that transaction to edit. */
+@Serializable data class EntryRoute(val transactionId: Long = 0)
+
 @Serializable data object SettingsRoute
 
 /** The four screens in the bottom bar, in reading order. */

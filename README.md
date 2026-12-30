@@ -1,45 +1,70 @@
-# Ala Wain? · على وين؟
+<div align="center">
 
-An Android app that shows where your money goes. Arabic and English, five themes, no account, no internet.
+![Ala Wain? The expense tracker that starts your month on payday](docs/media/banner.png)
 
-**Status:** milestone 1 of 6. The app shell works: navigation, themes, dark mode, languages and settings. Recording money comes next. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+**Your salary lands, and two weeks later you're asking: where did it go?**<br>
+Ala Wain? ("Where to?" in Arabic) shows you, and warns you before you overspend.
 
-## Run it
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-1F4450?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-1F4450?style=for-the-badge&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-1F4450?style=for-the-badge&logo=jetpackcompose&logoColor=white)
+![98 automated tests](https://img.shields.io/badge/automated_tests-98-E5B567?style=for-the-badge)
 
-1. Open this folder in Android Studio Quail 4 (2026.1.4) or newer: **File > Open**.
-2. Wait for the Gradle sync to finish. The first one downloads the libraries.
-3. In **Device Manager**, create a phone with Android 8.0 (API 26) or newer.
-4. Press **Run**.
+![Adding an expense, reading the insights, changing the theme and the language](docs/media/demo.gif)
 
-## Test it
+**[▶ Watch the full demo](docs/media/ala-wain-demo.mp4)** (1 minute)
 
-| Command | What it checks | Needs an emulator |
-| --- | --- | --- |
-| `./gradlew testDebugUnitTest` | Saved settings, text contrast in all ten palettes | No |
-| `./gradlew connectedDebugAndroidTest` | Navigation, themes and languages in the running app | Yes |
-| `./gradlew lintDebug` | Android's own code checks, including missing translations | No |
+</div>
 
-On Windows, type `gradlew` in place of `./gradlew`.
+## Why it's different
 
-## Where things are
+| | |
+| :-- | :-- |
+| 📅 **Starts on payday** | Your month runs from salary to salary, not from the 1st. |
+| 💡 **Explains the numbers** | "At this pace you'll go over by 900 SAR. Keep it to 47 a day and you'll make it." |
+| 🔔 **Speaks up in time** | Warns you at 80% and 100%, for the whole budget or one category. |
+| 🌍 **Truly bilingual** | Arabic and English, with the layout flipping to match. |
+| 🔒 **Private** | No account, no internet, no permissions. Your data stays on your phone. |
 
+![Four screens: home, insights, budget and the dark theme](docs/media/screens.png)
+
+## Under the hood
+
+- **MVVM with one-way data flow:** Jetpack Compose → ViewModel → Repository → Room.
+- **Rules kept apart from screens:** every insight is a plain Kotlin function with its own tests.
+- **Safe updates:** a tested database migration keeps everything the user recorded.
+- **Exact money:** amounts are whole halalas, so sums never drift by a halala.
+- **Readable everywhere:** a test checks text contrast in all ten colour palettes.
+
+More in [Architecture](docs/ARCHITECTURE.md) and [what was tested, and what wasn't](DEVELOPMENT_STATUS.md).
+
+## Try it
+
+1. Open the project in **Android Studio Quail 4** or newer.
+2. Run it on an emulator or a phone with Android 8.0 or newer.
+3. Tap **See it with sample data** to explore a full app straight away.
+
+<details>
+<summary><b>Run the tests</b></summary>
+
+<br>
+
+```bash
+./gradlew testDebugUnitTest          # 75 tests, on the computer
+./gradlew connectedDebugAndroidTest  # 23 tests, on an emulator
 ```
-app/src/main/java/com/alawain/app/
-  data/            settings and how they are saved
-  ui/theme/        palettes, fonts
-  ui/navigation/   routes and the bottom bar
-  ui/settings/     settings screen
-  ui/common/       shared parts
-app/src/main/res/values/      English text
-app/src/main/res/values-ar/   Arabic text
-```
 
-Built with Kotlin, Jetpack Compose, Navigation Compose and DataStore. Versions are in `gradle/libs.versions.toml`.
+The emulator tests clear the debug app's data. On Windows, type `gradlew` in place of `./gradlew`.
 
-## Privacy
+</details>
 
-The app has no internet permission, and its data is kept out of cloud backup.
+---
 
-## Fonts
+<div align="center">
 
-Almarai and Baloo Bhaijaan 2, both under the SIL Open Font License. The licences are in `docs/licenses`.
+Designed and developed by **Fatimah AlGhofaily** · فاطمة الغفيلي
+
+© 2026 All rights reserved. The code is here to be read, not reused: see the [license](LICENSE).<br>
+<sub>Pictures and video are drawn from the app's own screens with sample data. Fonts: Almarai and Baloo Bhaijaan 2, under the SIL Open Font License.</sub>
+
+</div>
